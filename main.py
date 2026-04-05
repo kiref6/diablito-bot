@@ -1,3 +1,7 @@
+from commands.avatar import Avatar
+from commands.announce import Anuncios
+from commands.premium_cmds import Premium
+
 from dotenv import load_dotenv
 load_dotenv()  # 🔥 Carga variables del .env
 
@@ -30,11 +34,13 @@ bot = commands.Bot(
 async def on_ready():
     await setup_db()
 
-    # evitar duplicar cogs si reinicia
-    if not bot.cogs:
-        await bot.add_cog(Moderation(bot))
-        await bot.add_cog(System(bot))
-        await bot.add_cog(Panel(bot))
+    # cargar todos los cogs UNA SOLA VEZ
+    await bot.add_cog(Avatar(bot))
+    await bot.add_cog(Anuncios(bot))
+    await bot.add_cog(Premium(bot))
+    await bot.add_cog(Moderation(bot))
+    await bot.add_cog(System(bot))
+    await bot.add_cog(Panel(bot))
 
     await bot.tree.sync()
 
